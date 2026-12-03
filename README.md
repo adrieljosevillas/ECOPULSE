@@ -21,5 +21,6 @@ EcoPulse is a real-time air quality monitoring dashboard designed to provide hig
 2. Host it on a local PHP server (e.g., Laragon).
 3. Connect your monitoring device via serial.
 4. Run the `serial_to_api.py` script.
+5. To create or reset the master admin, set the `ADMIN_PASSWORD` environment variable to a private password (12 characters or more), then run `php ensure_master_admin.php`.
 
 ---

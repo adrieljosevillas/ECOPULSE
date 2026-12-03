@@ -7,13 +7,23 @@
  * Usage (from project root):
  *   php ensure_master_admin.php
  *
- * Default password set here: Master123!
- * Change the value of $plainPassword below before running if you want a different password.
+ * The password comes from the ADMIN_PASSWORD environment variable.
+ * Running this again replaces the current masteradmin password.
  */
+
+// These files sit in the web root, so block browser requests.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 
 require_once __DIR__ . '/db.php';
 
-$plainPassword = 'Master123!'; // change if desired before running
+$plainPassword = (string) db_env('ADMIN_PASSWORD', '');
+if (strlen($plainPassword) < 12) {
+    fwrite(STDERR, "Set ADMIN_PASSWORD to a private password of at least 12 characters, then run this again.\n");
+    exit(1);
+}
 
 try {
     $pdo = db();
@@ -54,7 +64,7 @@ try {
         ':h' => $hash,
     ]);
 
-    echo 'Master admin ensured. Username: masteradmin, Password: ' . $plainPassword . PHP_EOL;
+    echo 'Master admin ensured. Username: masteradmin' . PHP_EOL;
 } catch (Throwable $e) {
     fwrite(STDERR, 'Error: ' . $e->getMessage() . PHP_EOL);
     exit(1);
