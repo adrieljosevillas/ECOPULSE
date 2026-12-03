@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 $apiKey = (string) (getenv('GEMINI_API_KEY') ?: '');
 if ($apiKey === '') {
     echo "GEMINI_API_KEY is not configured.\n";

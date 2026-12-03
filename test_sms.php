@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 require_once __DIR__ . '/lib/sms_sender.php';
 
 header('Content-Type: text/plain');

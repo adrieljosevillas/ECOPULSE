@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 echo "Testing MySQL connection...\n";
 $start = microtime(true);
 try {

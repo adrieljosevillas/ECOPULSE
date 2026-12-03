@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 // Quick database connection test
 error_reporting(E_ALL);
 ini_set('display_errors', 1);

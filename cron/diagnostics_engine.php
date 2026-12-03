@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../lib/cli_only.php';
 require_once __DIR__ . '/../db.php';
 
 // Log file for the diagnostic engine

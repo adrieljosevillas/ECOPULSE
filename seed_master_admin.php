@@ -3,11 +3,7 @@
  * Seed master admin account if it does not exist.
  * Username: "admin". The password comes from the ADMIN_PASSWORD environment variable.
  */
-// These files sit in the web root, so block browser requests.
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+require_once __DIR__ . '/lib/cli_only.php';
 
 require_once __DIR__ . '/db.php';
 

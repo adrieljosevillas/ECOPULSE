@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 /**
  * Automated SMS alerts dispatcher.
  * Run via cron/task scheduler: php auto_sms_alerts.php

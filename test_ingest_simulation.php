@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/cli_only.php';
 // Simulate Arduino POST
 $url = 'http://localhost/ecopulse/api/ingest_esp.php';
 // Mirroring: Send same data to both devices
